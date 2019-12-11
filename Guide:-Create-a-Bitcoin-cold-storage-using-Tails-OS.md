@@ -29,7 +29,7 @@ To install Tails OS, follow the steps on [this page](https://tails.boum.org/inst
 
 Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot=up. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
 
-## Configuration
+## Configure persistent storage
 > If you start Tails from a USB stick, you can create a persistent volume in the free space left on the USB stick. The files in the persistent volume are saved encrypted and remain available across separate working sessions.
 >
 > You can use this persistent volume to store any of the following:
@@ -70,26 +70,33 @@ I recommend using at least **six** words from the short wordlist. This correspon
 You should now have a trusted computer and a trusted Tails OS on USB (with or without a persistent storage)
 
 Tails OS (version 4.1) has Electrum wallet installed by default. To create a wallet, follow these steps:
-* Create a new wallet and follow the wizard in Electrum. You will be given 12 words for your wallet generation seed.
-
+* Press Ctrl+N to create a new wallet.
 ![Create a new wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-42-29.png)
 
+* Select 'Standard wallet'
 ![Select type of wallet: Standard wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-44-01.png)
 
-[optional] You may choose to extend your seed with a BIP39 passphrase.
+* Select 'Create a new seed'
+![Create a new seed](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-37-31.png)
+
+* Select 'Segwit'
+![Select Segwit](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-39-40.png)
+
+* Electrum returns 12 words that represent a mnemmonic device for your seed. Optionally, you may choose to extend your seed with a BIP39 passphrase (via Options).
+![Mnemmonic seed phrase](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-39-40.png)
 
 ## Backup Seed
-We will use 2 backup methods. You may choose to use both or use only one.
+This guide will use 2 backup methods. You may choose to use both or use only one, depending on your preference for storing the backups and your personal considering regarding their trade-offs.
 
 Backup #1
 * Open a text editor
 * Copy the 12 words into the editor
 * Confirm the 12 words in the Electrum Install Wizard.
-* You can encrypt your wallet keys (locally on the persistent volume) using an extra password (optional).
+* You can encrypt your wallet file (locally stored seed on the persistent volume) using an extra password (optional).
 * Your seed should still be in the clipboard. Select 'Encrypt Clipboard with Passphrase'
-* Enter a passphrase. This need not be the same passphrase as your persistent volume.
+* Enter a passphrase. This need not be the same passphrase as your persistent volume above.
 * Confirm the passphrase
-* Select the seed in the text editor and paste your clipboard. Your file should now contain a passphrase-encrypted pgp message.
+* Select the seed in the text editor and paste your clipboard. Your file should now contain a passphrase-encrypted PGP message.
 * Save the file into your extra backup device (USB #2, SD-card, ...)
 
 Backup #2

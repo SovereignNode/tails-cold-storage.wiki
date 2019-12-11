@@ -27,7 +27,7 @@ Ideally, the computer has the wifi-adapter and hard-drive physically removed. Ma
 ## Installation
 To install Tails OS, follow the steps on [this page](https://tails.boum.org/install/index.en.html). Alternatively, ask a friend [to clone the installation](https://tails.boum.org/install/win/clone-overview/index.en.html) on your USB.
 
-Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot=up. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
+Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot-up. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
 
 ## Configure persistent storage
 > If you start Tails from a USB stick, you can create a persistent volume in the free space left on the USB stick. The files in the persistent volume are saved encrypted and remain available across separate working sessions.
@@ -71,19 +71,19 @@ You should now have a trusted computer and a trusted Tails OS on USB (with or wi
 
 Tails OS (version 4.1) has Electrum wallet installed by default. To create a wallet, follow these steps:
 * Press Ctrl+N to create a new wallet.
-![Create a new wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-42-29.png)
+![Create a new wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-create.png)
 
 * Select 'Standard wallet'
-![Select type of wallet: Standard wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-44-01.png)
+![Select type of wallet: Standard wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-standard.png)
 
 * Select 'Create a new seed'
-![Create a new seed](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-37-31.png)
+![Create a new seed](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-seed.png)
 
 * Select 'Segwit'
-![Select Segwit](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-39-40.png)
+![Select Segwit](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-segwit.png)
 
 * Electrum returns 12 words that represent a mnemmonic device for your seed. Optionally, you may choose to extend your seed with a BIP39 passphrase (via Options).
-![Mnemmonic seed phrase](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-39-40.png)
+
 
 ## Backup Seed
 This guide will use 2 backup methods. You may choose to use both or use only one, depending on your preference for storing the backups and your personal considering regarding their trade-offs.
@@ -110,18 +110,43 @@ You may want to save the master key of your wallet onto the extra backup device.
 If you saved the master key of your wallet, you may create a watch-only wallet on a second computer.
 * Open Electrum
 * Create New Wallet (Ctrl+N)
+
 * Give your wallet a good name
+
 * Select option 1: 'Standard wallet'
+![Select standard wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-standard.png)
+
 * Select option 3: 'Use a master key'
+![Select 'Use a master key'](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-masterkey.png)
+
 * Copy the master key from your extra backup device into the dialog box. Press 'Next'
+
+![Watch-only wallet - insert zpub](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-zpub.png)
+
 * Optionally, encrypt the local wallet file with a password
-![Succesfully created a watch only wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-46-26.png)
+![Succesfully created a watch only wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-watchonly.png)
 
 IMPORTANT: Run your own node and connect Electrum to this node (preferably over Tor)
 
 # Test your wallet
 
-Send a small transaction to an address in your wallet and wait for confirmation.
-![Unconfirmed transaction in the mempool...](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2010-21-16.png)
+* Send a small transaction to an address in your wallet and wait for confirmation.
+![Unconfirmed transaction in the mempool...](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-texttx.png)
+
+* From your watch-only wallet, construct a Bitcoin transaction from the received funds after it is confirmed on the blockchain. Depending on your fee and the traffic on the network, this can take a few hours.
+![Watch-only wallet - spend from wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-spendfrom.png)
+
+* Export the transaction to an empty USB-stick or SD-card. We are creating a transaction on your normal computer and transfer the transaction in a file to the offline machine.
+
+* Back on your Tails OS, open the wallet (that contains your seed) from the persistent storage and go to 'Tools > Load from file'
+* Sign the transaction
+* Export the transaction back to the USB-stick or SD-card.
+![Sign and Export your transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-signtx.png)
+
+* Back on your regular PC, from your watch-only wallet, load the signed transaction from file.
+![Watch-only wallet - load transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-loadtx.png)
+
+* Broadcast your transaction to the network. Preferably this is done with your own personal node using Tor.
+![Broadcast transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-loadtx.png)
 
 # Store your backups

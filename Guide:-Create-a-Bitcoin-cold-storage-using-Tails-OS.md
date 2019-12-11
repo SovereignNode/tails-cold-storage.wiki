@@ -93,3 +93,7 @@ If you saved the master key of your wallet, you may create a watch-only wallet o
 * Optionally, encrypt the local wallet file with a password
 
 IMPORTANT: Run your own node and connect Electrum to this node (preferably over Tor)
+
+# Test your wallet
+
+# Store your backups

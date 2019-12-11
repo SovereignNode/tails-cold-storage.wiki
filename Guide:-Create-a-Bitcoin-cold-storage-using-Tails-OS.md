@@ -1,7 +1,7 @@
 Welcome to the tails-cold-storage wiki!
 
 # Introduction
-In this guide we will create a cold storage Bitcoin wallet using Tails.
+In this guide we will create a cold storage Bitcoin wallet using Tails. Tails is a live operating system that you can start on almost any computer from a USB stick or a DVD.
 
 # Requirements
 
@@ -10,9 +10,9 @@ In this guide we will create a cold storage Bitcoin wallet using Tails.
 * 1 Extra backup device (USB, SD-card, ...)
 * Dice (6-sided) for generating entropy
 
-Ideally, the computer has the Wifi-adapter and hard-drive physically removed. Make sure you trust the hardware you are using to generate your wallet. If you don't know how to remove the Wifi-adapter, search around on YouTube for video's on how to replace it for your specific computer model. 
+Ideally, the computer has the wifi-adapter and hard-drive physically removed. Make sure you trust the hardware you are using to generate your wallet. If you don't know how to remove the wifi-adapter, search around on YouTube for video's on how to replace it for your specific computer model. 
 
-# Installing Tails OS
+# Tails
 ## Description
 > Tails is a live operating system that you can start on almost any computer from a USB stick or a DVD.
 >
@@ -53,11 +53,20 @@ Ideally, you want to be using casino-grade dice for generating entropy. Roll 4 d
 
 # Creating a wallet
 ## Air-gapped cold storage wallet
-You should now have a trusted computer (ideally without wifi connection) that is running a trusted Tails OS. If you plan to use the persistence volume, you may start Tails and unlock the volume in the startup dialog. Do not enable networking (although this is pointless if the wifi-card has been removed).
+You should now have a trusted computer (ideally without wifi-adapter) and a trusted Tails OS on USB. 
 
-Tails OS (version 4.1) has Electrum wallet installed by default.
+Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experience problems starting tails.
 
-Create a new wallet and follow the wizard in Electrum. You will be given 12 words for your wallet generation seed.
+When you manage to boot up the operating system from the USB, you will be presented with the Tails Greeter:
+![Tails Greeter](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-03-29.png)
+
+Do not enable networking. If you plan to use the persistence volume, you may start Tails and create a persistent volume via 'Applications ▸ Tails ▸ Configure persistent volume'.
+
+Tails OS (version 4.1) has Electrum wallet installed by default. Create a new wallet and follow the wizard in Electrum. You will be given 12 words for your wallet generation seed.
+
+![Create a new wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-42-29.png)
+
+![Select type of wallet: Standard wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-44-01.png)
 
 [optional] You may choose to extend your seed with a BIP39 passphrase.
 
@@ -91,9 +100,13 @@ If you saved the master key of your wallet, you may create a watch-only wallet o
 * Select option 3: 'Use a master key'
 * Copy the master key from your extra backup device into the dialog box. Press 'Next'
 * Optionally, encrypt the local wallet file with a password
+![Succesfully created a watch only wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2009-46-26.png)
 
 IMPORTANT: Run your own node and connect Electrum to this node (preferably over Tor)
 
 # Test your wallet
+
+Send a small transaction to an address in your wallet and wait for confirmation.
+![Unconfirmed transaction in the mempool...](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2010-21-16.png)
 
 # Store your backups

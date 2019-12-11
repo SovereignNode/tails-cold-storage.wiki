@@ -46,7 +46,7 @@ Starting Tails can be tricky sometimes on certain computer models. You need to t
 
 When you manage to boot up the operating system from the USB, you will be presented with the Tails Greeter.
 
-![Tails Greeter](https://github.com/SovereignNode/tails-cold-storage/blob/master/Screenshot%20from%202019-12-11%2013-03-29.png)
+![Tails Greeter](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-greeter.png)
 
 If you plan to use the persistence volume, you may 
 * Start Tails without enabling networking 

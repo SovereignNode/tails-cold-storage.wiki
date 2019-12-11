@@ -46,7 +46,7 @@ Starting Tails can be tricky sometimes on certain computer models. You need to t
 
 When you succeed in booting up the operating system from the USB, you will be presented with the Tails Greeter. At this point, you need to chose if you want to use the persistent storage feature or not. 
 
-If you don't use this, you will have to re-create your wallet with your backed-up seed whenever you want to do an outgoing transaction (or alternatively, you can sweep the entire wallet when you want to spend your coins). This type of wallet is similar to a spend-only paper-wallet
+If you don't use this, you will have to re-create your wallet with your backed-up seed whenever you want to do an outgoing transaction (or alternatively, you can sweep the entire wallet when you want to spend your coins).
 
 If you decide to enable the persistent storage, a copy of the wallet (including the seed) will be kept in the encrypted volume of your USB stick. This way, you don't need to access the seed whenever you want to do an outgoing transaction. This is more similar to the experience of using an air-gapped hardware wallet.
 
@@ -95,7 +95,7 @@ Tails OS (version 4.1) has Electrum wallet installed by default. To create a wal
 Now that we have generated a seed, it is time to think about how we want to back-up this seed.
 
 ## Backup Seed
-This guide will use 2 backup methods. You may choose to use both or use only one, depending on your preference for storing the backups and your personal considering regarding their trade-offs.
+This guide will use 2 backup methods. You may choose to use both or use only one, depending on your preference for storing the backups and your personal considerations regarding their trade-offs.
 
 Backup #1
 * Open a text editor
@@ -111,15 +111,19 @@ Backup #1
 Backup #2
 * Write down the 12 words on paper. You can also stamp or engrave your seed phrase in metal for durability.
 
-Note:
-You may want to save the master key of your wallet onto the extra backup device. This needn't be encrypted but this information is sensitive in the sense of your personal privacy. Anyone with this master key can track the balances of your wallet.
+That's it. We now have multiple ways of recovering our coins:
+* Backup #2: a clear-text copy of your mnemmonic. **Anyone who has access to these words has access to your coins.**
+* Backup #1: a passphrase-encrypted file that contains a clear-text copy of your mnemmonic. **Anyone who has access to the storage device AND the passphrase has access to your coins.**
+* Tails OS: a passphrase-encrypted volume that contains a clear-text copy of your mnemmonic. **Anyone who has access to the storage device AND the passphrase has access to your coins.**
+
+Finally, it's time to set up a wallet on our normal computer that we can use to generate addresses and transactions that does NOT contain the seed (private keys).
 
 ## Watch-only wallet
+You may want to save the master key of your wallet onto the extra backup device. This needn't be encrypted but this information is sensitive in the sense of your personal privacy. **Anyone with this master key can track the balances of your wallet.**
 
 If you saved the master key of your wallet, you may create a watch-only wallet on a second computer.
 * Open Electrum
 * Create New Wallet (Ctrl+N)
-
 * Give your wallet a good name
 
 * Select option 1: 'Standard wallet'
@@ -132,14 +136,19 @@ If you saved the master key of your wallet, you may create a watch-only wallet o
 
 ![Watch-only wallet - insert zpub](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-zpub.png)
 
-* Optionally, encrypt the local wallet file with a password
+* Optionally, encrypt the local wallet file with a password (recommended)
 ![Succesfully created a watch only wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-watchonly.png)
 
-IMPORTANT: Run your own node and connect Electrum to this node (preferably over Tor)
+IMPORTANT: 
+
+Run your own node and connect Electrum to this node (preferably over Tor)
+
+If you connect to public Electrum servers (the default behavior) then you are giving away your master key to strangers. This means they can trivially track your balances and link this back to your IP address.
 
 # Test your wallet
+If you decided not to use the persistent storage and you already restarted your Tails OS, you will need to create a new wallet and import the seed words again. This is not recommended.
 
-* Send a small transaction to an address in your wallet and wait for confirmation.
+* Send a small transaction to an address in your wallet and wait for confirmation. You can do this on both the offline computer as from the watch-only wallets. Compare the addresses on both wallets, they should be identical.
 ![Unconfirmed transaction in the mempool...](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-texttx.png)
 
 * From your watch-only wallet, construct a Bitcoin transaction from the received funds after it is confirmed on the blockchain. Depending on your fee and the traffic on the network, this can take a few hours.
@@ -147,15 +156,14 @@ IMPORTANT: Run your own node and connect Electrum to this node (preferably over 
 
 * Export the transaction to an empty USB-stick or SD-card. We are creating a transaction on your normal computer and transfer the transaction in a file to the offline machine.
 
-* Back on your Tails OS, open the wallet (that contains your seed) from the persistent storage and go to 'Tools > Load from file'
+* Back on your Tails OS, open the wallet (that contains your seed) from the persistent storage and go to 'Tools > Load transaction > From file'
 * Sign the transaction
-* Export the transaction back to the USB-stick or SD-card.
 ![Sign and Export your transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-signtx.png)
-
+* Export the transaction back to the USB-stick or SD-card.
 * Back on your regular PC, from your watch-only wallet, load the signed transaction from file.
 ![Watch-only wallet - load transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-loadtx.png)
 
 * Broadcast your transaction to the network. Preferably this is done with your own personal node using Tor.
-![Broadcast transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-loadtx.png)
+![Broadcast transaction](https://github.com/SovereignNode/tails-cold-storage/blob/master/win-broadcast.png)
 
 # Store your backups

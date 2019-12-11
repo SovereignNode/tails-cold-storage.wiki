@@ -29,7 +29,7 @@ To install Tails OS, follow the steps on [this page](https://tails.boum.org/inst
 
 Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot-up. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
 
-## Configure persistent storage
+## Persistent storage
 > If you start Tails from a USB stick, you can create a persistent volume in the free space left on the USB stick. The files in the persistent volume are saved encrypted and remain available across separate working sessions.
 >
 > You can use this persistent volume to store any of the following:
@@ -44,14 +44,18 @@ Starting Tails can be tricky sometimes on certain computer models. You need to t
 
 [Source](https://tails.boum.org/doc/first_steps/persistence/index.en.html)
 
-When you manage to boot up the operating system from the USB, you will be presented with the Tails Greeter.
+When you succeed in booting up the operating system from the USB, you will be presented with the Tails Greeter. At this point, you need to chose if you want to use the persistent storage feature or not. 
+
+If you don't use this, you will have to re-create your wallet with your backed-up seed whenever you want to do an outgoing transaction (or alternatively, you can sweep the entire wallet when you want to spend your coins). This type of wallet is similar to a spend-only paper-wallet
+
+If you decide to enable the persistent storage, a copy of the wallet (including the seed) will be kept in the encrypted volume of your USB stick. This way, you don't need to access the seed whenever you want to do an outgoing transaction. This is more similar to the experience of using an air-gapped hardware wallet.
 
 ![Tails Greeter](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-greeter.png)
 
 If you plan to use the persistence volume, you may 
 * Start Tails without enabling networking 
 * Create a persistent volume via 'Applications ▸ Tails ▸ Configure persistent volume'.
-* Choose a strong passphrase with enough entropy (see below)
+* Choose a strong passphrase with enough entropy ([see below](https://github.com/SovereignNode/tails-cold-storage/wiki/Guide:-Create-a-Bitcoin-cold-storage-using-Tails-OS#generating-entropy))
 * **Restart the system after creating your encrypted drive.**
 
 Note that creating a persistent volume is not necessary for this guide. If you decide not to use the persistent volume, your wallet will be more akin to a 'paper wallet' and the seed backup is your primary recovery mechanism. If you decide to use the persistent storage, your Tails USB will contain a copy of the seed (and can thus be used for signing without importing your seed again).
@@ -63,13 +67,16 @@ To get an idea of what a strong passphrase is, you can check out [this page](htt
 
 Ideally, you want to be using **casino-grade** dice for generating entropy. Roll 4 dice on a fair surface and read the word from the printed wordlist. Write the word down carefully and continue until you have sufficient entropy.
 
-I recommend using at least **six** words from the short wordlist. This corresponds to 1296^6 combinations or 62 bits of entropy.
+**I recommend using at least six words from the short wordlist**. This corresponds to 1296^6 combinations or 62 bits of entropy.
 
 # Creating a wallet
 ## Air-gapped cold storage wallet
 You should now have a trusted computer and a trusted Tails OS on USB (with or without a persistent storage)
 
 Tails OS (version 4.1) has Electrum wallet installed by default. To create a wallet, follow these steps:
+* Start Electrum in Tails
+[insert picture]
+
 * Press Ctrl+N to create a new wallet.
 ![Create a new wallet](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-create.png)
 
@@ -82,7 +89,8 @@ Tails OS (version 4.1) has Electrum wallet installed by default. To create a wal
 * Select 'Segwit'
 ![Select Segwit](https://github.com/SovereignNode/tails-cold-storage/blob/master/tails-segwit.png)
 
-* Electrum returns 12 words that represent a mnemmonic device for your seed. Optionally, you may choose to extend your seed with a BIP39 passphrase (via Options).
+* Electrum returns 12 words that represent a mnemmonic device for your seed. 
+*  Optionally, you may choose to extend your seed with a BIP39 passphrase (via Options).
 
 
 ## Backup Seed

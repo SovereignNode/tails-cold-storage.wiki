@@ -92,6 +92,7 @@ Tails OS (version 4.1) has Electrum wallet installed by default. To create a wal
 * Electrum returns 12 words that represent a mnemmonic device for your seed. 
 *  Optionally, you may choose to extend your seed with a BIP39 passphrase (via Options).
 
+Now that we have generated a seed, it is time to think about how we want to back-up this seed.
 
 ## Backup Seed
 This guide will use 2 backup methods. You may choose to use both or use only one, depending on your preference for storing the backups and your personal considering regarding their trade-offs.

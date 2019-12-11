@@ -51,13 +51,16 @@ When you manage to boot up the operating system from the USB, you will be presen
 If you plan to use the persistence volume, you may 
 * Start Tails without enabling networking 
 * Create a persistent volume via 'Applications ▸ Tails ▸ Configure persistent volume'.
+* Choose a strong passphrase with enough entropy (see below)
 * **Restart the system after creating your encrypted drive.**
 
 Note that creating a persistent volume is not necessary for this guide. If you decide not to use the persistent volume, your wallet will be more akin to a 'paper wallet' and the seed backup is your primary recovery mechanism. If you decide to use the persistent storage, your Tails USB will contain a copy of the seed (and can thus be used for signing without importing your seed again).
 
-The choice is a personal one. If you want to be able to spend from the wallet occasionally, I suggest that you use the persistent volume with a **strong passphrase**. To get an idea of what a strong passphrase is, you can check out [this page](https://coldbit.com/can-bip-39-passphrase-be-cracked/). For the purpose of this guide, we will use the ['EFF Diceware Short Wordlist'](https://www.eff.org/files/2016/09/08/eff_short_wordlist_1.txt).
+The choice is a personal one. If you want to be able to spend from the wallet occasionally, I suggest that you use the persistent volume with a **strong passphrase**.
 
 ## Generating entropy
+To get an idea of what a strong passphrase is, you can check out [this page](https://coldbit.com/can-bip-39-passphrase-be-cracked/). For the purpose of this guide, we will use the ['EFF Diceware Short Wordlist'](https://www.eff.org/files/2016/09/08/eff_short_wordlist_1.txt).
+
 Ideally, you want to be using **casino-grade** dice for generating entropy. Roll 4 dice on a fair surface and read the word from the printed wordlist. Write the word down carefully and continue until you have sufficient entropy.
 
 I recommend using at least **six** words from the short wordlist. This corresponds to 1296^6 combinations or 62 bits of entropy.

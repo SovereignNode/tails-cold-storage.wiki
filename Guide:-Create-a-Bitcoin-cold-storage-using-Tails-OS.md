@@ -3,14 +3,16 @@ Welcome to the tails-cold-storage wiki!
 # Introduction
 In this guide we will create a cold storage Bitcoin wallet using Tails. Tails is a live operating system that you can start on almost any computer from a USB stick or a DVD.
 
+Before you start creating your keys, read through the entire guide first. If you have any questions you can ask them through 'Issues'. In no way, am I responsible for anything that might go wrong with your cold storage.
+
 # Requirements
 
 * 1 Computer
-* 1 USB sticks
+* 1 USB stick
 * 1 Extra backup device (USB, SD-card, ...)
 * Dice (6-sided) for generating entropy
 
-Ideally, the computer has the wifi-adapter and hard-drive physically removed. Make sure you trust the hardware you are using to generate your wallet. If you don't know how to remove the wifi-adapter, search around on YouTube for video's on how to replace it for your specific computer model. 
+Ideally, the computer has the wifi-adapter and hard-drive physically removed. Make sure you trust the hardware you are using to generate your wallet. If you don't know how to remove the wifi-adapter, search around on YouTube for video's on how to replace it for your specific computer model. If you don't have an old laptop or computer lying around, you may also use your normal computer.
 
 # Tails
 ## Description
@@ -27,7 +29,7 @@ Ideally, the computer has the wifi-adapter and hard-drive physically removed. Ma
 ## Installation
 To install Tails OS, follow the steps on [this page](https://tails.boum.org/install/index.en.html). Alternatively, ask a friend [to clone the installation](https://tails.boum.org/install/win/clone-overview/index.en.html) on your USB.
 
-Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can usually be chosen during the boot-up. Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
+Starting Tails can be tricky sometimes on certain computer models. You need to tell the computer to boot from the USB stick. This can be chosen during the boot-up by pressing F2 or F10 (but this varies greatly by computer models). Refer to [this page](https://tails.boum.org/install/win/usb/index.en.html#start-tails) for more information or if you are experiencing issue when starting tails.
 
 ## Persistent storage
 > If you start Tails from a USB stick, you can create a persistent volume in the free space left on the USB stick. The files in the persistent volume are saved encrypted and remain available across separate working sessions.
